@@ -342,10 +342,12 @@ ul { list-style: none; }
 }
 .case-meta .label { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-70); margin-bottom: 6px; }
 .case-meta .value { font-size: 15px; font-weight: 600; }
+.case-links { display: flex; flex-wrap: wrap; gap: 12px; margin: -16px 0 40px; }
 .case-live-link {
-  margin: -16px 0 40px; background: var(--ink); color: white; padding: 11px 22px; border-radius: 999px;
+  background: var(--ink); color: white; padding: 11px 22px; border-radius: 999px; border: 1px solid var(--ink);
   font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; width: max-content;
 }
+.case-live-link--ghost { background: transparent; color: var(--ink); }
 .case-overview { font-size: 18px; line-height: 1.75; margin: 8px 0 56px; color: var(--ink-90); }
 
 .case-page h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; margin-bottom: 16px; }
@@ -415,6 +417,9 @@ ul { list-style: none; }
 .imagenote-grid--wide img { aspect-ratio: auto; height: auto; width: auto; max-width: 100%; margin: 0 auto; }
 .imagenote-grid--cols3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 640px) { .imagenote-grid--cols3 { grid-template-columns: repeat(2, 1fr); } }
+.imagenote-grid--cols2 { grid-template-columns: repeat(2, 1fr); align-items: start; }
+.imagenote-grid--cols2 img { aspect-ratio: auto; height: auto; }
+@media (max-width: 640px) { .imagenote-grid--cols2 { grid-template-columns: 1fr; } }
 
 .columns-grid .title { font-weight: 600; font-size: 15px; margin-bottom: 8px; color: var(--accent); }
 .columns-grid .body { font-size: 14px; line-height: 1.6; color: var(--ink-70); }

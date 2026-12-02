@@ -242,7 +242,7 @@ function blockDivider(b) {
 
 function blockImageNote(b) {
   const gallery = (b.images || []).length ? `
-    <div class="imagenote-grid${b.wide ? ' imagenote-grid--wide' : ''}${b.cols3 ? ' imagenote-grid--cols3' : ''}">
+    <div class="imagenote-grid${b.wide ? ' imagenote-grid--wide' : ''}${b.cols3 ? ' imagenote-grid--cols3' : ''}${b.cols2 ? ' imagenote-grid--cols2' : ''}">
       ${b.images.map(img => `
         <figure>
           <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt || '')}">
@@ -459,6 +459,9 @@ function renderCase(project) {
 
   const liveLinkHtml = project.liveUrl ? `
     <a class="case-live-link" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener">${escapeHtml(project.liveLabel || 'View Live Site')} &#8599;</a>` : '';
+  const repoLinkHtml = project.repoUrl ? `
+    <a class="case-live-link case-live-link--ghost" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener">View Code &#8599;</a>` : '';
+  const linksHtml = (liveLinkHtml || repoLinkHtml) ? `<div class="case-links">${liveLinkHtml}${repoLinkHtml}</div>` : '';
 
   return `
     <div class="case-page">
@@ -470,7 +473,7 @@ function renderCase(project) {
         <div><p class="label">Timeline</p><p class="value">${escapeHtml(project.timeline)}</p></div>
         <div><p class="label">Tools</p><p class="value">${escapeHtml(project.tools)}</p></div>
       </div>
-      ${liveLinkHtml}
+      ${linksHtml}
       <p class="case-overview">${escapeHtml(project.overview)}</p>
       ${blocksHtml}
       ${genericSectionsHtml}
