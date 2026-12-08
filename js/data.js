@@ -277,7 +277,7 @@ const PROJECTS = [
     timeline: '10 weeks',
     tools: 'Claude Design, Claude Code',
     liveUrl: 'https://claude.ai/artifact/MdqKvPWuJiviWM4okmFUuR',
-    liveLabel: 'Try the Demo',
+    liveLabel: 'Existing User Demo',
     extraLinks: [{ label: 'New User Demo', url: 'https://claude.ai/artifact/UXmFzoUAbPrCfBs7eE1Vt1' }],
     repoUrl: 'https://github.com/marthanle/CRCP6370Scrapster',
     overview: "Scrapster is a mobile app that turns what's already in your fridge or pantry into a meal before it goes to waste. Snap a photo, scan a receipt, or type a list, and it builds one recipe around your most urgent ingredients first, instead of just filtering by a single ingredient like most food-waste apps.",
@@ -331,13 +331,13 @@ const PROJECTS = [
         { src: 'assets/scrapster/prototype-cook-steps.webp', alt: 'Scrapster step-by-step cooking checklist with ingredients pulled from the kitchen list', caption: 'Cook it' },
       ]},
       { type: 'story', heading: 'How It\u2019s Built', body: "A React Native (Expo) app in TypeScript, with a small Node and Express backend that holds the API key and calls Claude for ingredient parsing, urgency ranking, recipe generation, and recipe import. A demo mode serves canned responses in the real shapes, so the whole app runs with no API key." },
-      { type: 'story', heading: 'Two Ways to Try It', body: "Both demos run in the browser with no install and no API key. The new-user demo has you create an account, go through the welcome and diet steps, and start with an empty kitchen. The returning-user demo opens straight into my kitchen, with food, savings, tracker history, and a post of my own. Everything saves in your own browser, so each visitor gets their own copy." },
+      { type: 'story', heading: 'Two Ways to Try It', body: "Both demos run in the browser with no install and no API key. The new-user demo has you create an account, go through the welcome and diet steps, and start with an empty kitchen. The existing-user demo opens straight into my kitchen, with food, savings, tracker history, and a post of my own. Everything saves in your own browser, so each visitor gets their own copy." },
       { type: 'imageNote', heading: 'The New-User Demo', cols3: true, note: 'A new account starts at zero, with an empty kitchen, $0 saved, and nothing in the cookbook. Each empty screen tells you what to do next.', images: [
         { src: 'assets/scrapster/newuser-home.webp', alt: 'Scrapster home screen for a new account showing $0.00 saved, an empty kitchen, and ways to add what you have', caption: 'Home on day one' },
         { src: 'assets/scrapster/newuser-kitchen.webp', alt: 'Scrapster empty kitchen screen saying nothing is here yet, with a button to photograph the fridge', caption: 'An empty kitchen' },
         { src: 'assets/scrapster/newuser-saved.webp', alt: 'Scrapster savings tracker at $0.00 with a prompt to cook your first dinner', caption: 'Nothing counted yet' },
       ]},
-      { type: 'imageNote', heading: 'The Returning-User Demo', cols3: true, note: 'The same three screens with some history behind them: $32.10 saved this month, six items in the kitchen grouped by urgency, and $212.80 saved across 21 dinners. The past months are sample data.', images: [
+      { type: 'imageNote', heading: 'The Existing-User Demo', cols3: true, note: 'The same three screens with some history behind them: $32.10 saved this month, six items in the kitchen grouped by urgency, and $212.80 saved across 21 dinners. The past months are sample data.', images: [
         { src: 'assets/scrapster/returning-home.webp', alt: 'Scrapster home screen showing $32.10 saved this month, 9 items rescued, and 6 items in the kitchen', caption: 'Home, with savings' },
         { src: 'assets/scrapster/returning-kitchen.webp', alt: 'Scrapster kitchen list grouped into use now, this week, and keeps a while, with a Cook from this list button', caption: 'Kitchen, by urgency' },
         { src: 'assets/scrapster/returning-saved.webp', alt: 'Scrapster savings tracker showing $212.80 saved, 63 items rescued, 21 dinners cooked, and a monthly chart', caption: 'Your scraps, counted' },
