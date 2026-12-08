@@ -461,7 +461,9 @@ function renderCase(project) {
     <a class="case-live-link" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener">${escapeHtml(project.liveLabel || 'View Live Site')} &#8599;</a>` : '';
   const repoLinkHtml = project.repoUrl ? `
     <a class="case-live-link case-live-link--ghost" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener">View Code &#8599;</a>` : '';
-  const linksHtml = (liveLinkHtml || repoLinkHtml) ? `<div class="case-links">${liveLinkHtml}${repoLinkHtml}</div>` : '';
+  const extraLinksHtml = (project.extraLinks || []).map(l => `
+    <a class="case-live-link case-live-link--ghost" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)} &#8599;</a>`).join('');
+  const linksHtml = (liveLinkHtml || extraLinksHtml || repoLinkHtml) ? `<div class="case-links">${liveLinkHtml}${extraLinksHtml}${repoLinkHtml}</div>` : '';
 
   return `
     <div class="case-page">
