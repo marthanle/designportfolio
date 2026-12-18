@@ -672,3 +672,5 @@ a:focus-visible {
   outline: 3px solid #99506f;
   outline-offset: 3px;
 }
+
+main footer { padding-bottom: max(88px, calc(72px + env(safe-area-inset-bottom))); }

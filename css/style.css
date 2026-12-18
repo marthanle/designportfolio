@@ -573,3 +573,6 @@ ul { list-style: none; }
 @media(max-width:640px){.about-photo{width:100%;height:350px;max-width:100%;object-position:50% 48%}.about-copy h2{font-size:29px}.preview span{display:none}.bottom{flex-wrap:wrap;gap:12px 20px;font-size:14px}.bottom span{width:100%;order:2}.hellomain{align-items:start;position:relative;padding:44px 0 35px}.card{width:115px;position:absolute;right:2px;top:26px}.hello h2{font-size:44px;max-width:190px;margin-top:16px;margin-bottom:22px}.toolrow{display:block;margin-bottom:6px}.toolrow strong{display:block}.lead h2{font-size:35px}.lead p:last-child{font-size:16px}.example p{font-size:15.5px}.kit{padding:28px 0}.example{padding:21px 0}.hello .email{font-size:18px}.hello .eyebrow{max-width:165px}.bottom a:last-child{margin-left:0}.bottom{gap:12px 14px;font-size:13px}.preview label{padding:10px 14px}}
 @media(max-width:370px){.card{width:82px;top:40px}.bottom a:last-child{margin:0}.bottom{gap:6px 13px}.hello h2{font-size:38px}}
 
+
+/* Keep footer navigation clear of the floating host badge. */
+.hello .bottom { padding-bottom: max(88px, calc(72px + env(safe-area-inset-bottom))); }
