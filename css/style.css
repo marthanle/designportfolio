@@ -1,16 +1,16 @@
 :root {
-  --ink: oklch(23% 0.02 50);
+  --ink: #292320;
   --ink-70: oklch(46% 0.02 50);
   --ink-80: oklch(38% 0.02 50);
   --ink-90: oklch(30% 0.02 50);
-  --bg: oklch(99.5% 0.002 65);
-  --surface: oklch(99% 0.004 65);
+  --bg: #FAF8F5;
+  --surface: var(--bg);
   --glass-bg: oklch(100% 0 0 / 0.22);
   --glass-border: rgba(255, 255, 255, 0.85);
   --chip: oklch(97% 0.006 60);
   --border: oklch(89% 0.015 60);
 
-  --accent: oklch(75% 0.09 345);
+  --accent: #99506F;
   --accent-soft-bg: oklch(95% 0.03 345);
   --accent-soft-text: oklch(50% 0.09 345);
 
@@ -31,19 +31,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Ambient color mesh behind the hero. Sizes are percentages so the glow scales
-   with the screen instead of hugging the corners on wide monitors. */
+/* Soft blush behind the portrait. */
 .mesh-zone {
   position: relative; isolation: isolate;
-  background:
-    radial-gradient(62% 90% at 0% 0%, oklch(85% 0.11 345 / 0.62), transparent 68%),
-    radial-gradient(58% 85% at 100% 4%, oklch(83% 0.10 260 / 0.55), transparent 68%),
-    radial-gradient(55% 75% at 6% 96%, oklch(87% 0.09 305 / 0.45), transparent 68%),
-    radial-gradient(60% 80% at 100% 98%, oklch(88% 0.10 40 / 0.5), transparent 68%),
-    var(--bg);
+  background: radial-gradient(ellipse 29% 53% at 80% 48%, #f3d6da, transparent), var(--bg);
+}
+@media (max-width: 640px) {
+  .mesh-zone { background: radial-gradient(ellipse 52% 26% at 25% 82%, #f3d6da, transparent), var(--bg); }
 }
 .mesh-zone::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; z-index: -1; pointer-events: none;
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 130px; z-index: -1; pointer-events: none;
   background: linear-gradient(to bottom, transparent, var(--bg));
 }
 
@@ -60,7 +57,7 @@ ul { list-style: none; }
 .site-header {
   position: sticky; top: 0; z-index: 50;
   backdrop-filter: blur(12px);
-  background: oklch(99.5% 0.002 65 / 0.85);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
   padding: 20px 56px;
   display: flex; justify-content: space-between; align-items: center;
@@ -508,7 +505,7 @@ ul { list-style: none; }
 
 
 /* Recruiter-facing portfolio refresh */
-:root { --accent: #8b466e; --accent-soft-text: #773a60; }
+:root { --accent-soft-text: #773a60; }
 .hero { padding-block: 76px 68px; gap: 40px; }
 .hero-copy { gap: 18px; }
 .hero-desc { max-width: 590px; }
