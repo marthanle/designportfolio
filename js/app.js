@@ -90,111 +90,15 @@ function renderHome() {
       </div>
     </section>
 
-    <section id="philosophy" class="philosophy-section wrap">
-      <div class="section-head">
-        <p class="eyebrow">How I Work</p>
-        <h2>Design Philosophy</h2>
-        <p>Three principles that guide most of my decisions, big or small.</p>
-      </div>
-      <div class="philosophy-grid">
-        <div class="philosophy-card">
-          <p class="philosophy-num">01</p>
-          <div class="philosophy-icon">${ICON_TARGET}</div>
-          <h3>User-Centered</h3>
-          <p class="body">Every decision starts with the person using the product: their goals, context, and constraints shape everything that follows.</p>
-        </div>
-        <div class="philosophy-card">
-          <p class="philosophy-num">02</p>
-          <div class="philosophy-icon">${ICON_LOUPE}</div>
-          <h3>Detail-Oriented</h3>
-          <p class="body">The small stuff (spacing, copy, a transition's timing) is what makes a product feel considered instead of just functional.</p>
-        </div>
-        <div class="philosophy-card">
-          <p class="philosophy-num">03</p>
-          <div class="philosophy-icon">${ICON_OVERLAP}</div>
-          <h3>Collaborative</h3>
-          <p class="body">The best work happens in the open, with engineers, PMs, and users weighing in early and often.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="skills-section wrap">
-      <div class="section-head" style="margin-bottom:32px;">
-        <p class="eyebrow">Toolkit</p>
-        <h2>Skills &amp; Tools</h2>
-      </div>
-      <div class="skills-groups">
-        <div class="skills-group">
-          <p class="skills-group-label">Product &amp; Research</p>
-          <div class="skills-list">
-            <span class="skill-pill">Product Management</span>
-            <span class="skill-pill">UX Research</span>
-            <span class="skill-pill">User Interviews</span>
-            <span class="skill-pill">Usability Testing</span>
-            <span class="skill-pill">Presentation &amp; Storytelling</span>
-          </div>
-        </div>
-        <div class="skills-group">
-          <p class="skills-group-label">Design &amp; Prototyping</p>
-          <div class="skills-list">
-            <span class="skill-pill">Interaction Design</span>
-            <span class="skill-pill">UI Design</span>
-            <span class="skill-pill">Prototyping</span>
-            <span class="skill-pill">Wireframing</span>
-            <span class="skill-pill">Visual Design</span>
-            <span class="skill-pill">Design Systems</span>
-          </div>
-        </div>
-        <div class="skills-group">
-          <p class="skills-group-label">3D &amp; Creative</p>
-          <div class="skills-list">
-            <span class="skill-pill">3D Modeling</span>
-            <span class="skill-pill">Animation</span>
-            <span class="skill-pill">Photography</span>
-            <span class="skill-pill">Video Editing</span>
-          </div>
-        </div>
-        <div class="skills-group">
-          <p class="skills-group-label">Tools</p>
-          <div class="skills-list">
-            <span class="skill-pill">Figma</span>
-            <span class="skill-pill">Claude Design</span>
-            <span class="skill-pill">Claude Code</span>
-            <span class="skill-pill">Blender</span>
-            <span class="skill-pill">Unreal Engine</span>
-            <span class="skill-pill">Canva</span>
-            <span class="skill-pill">Jira</span>
-            <span class="skill-pill">Confluence</span>
-            <span class="skill-pill">Basic HTML/CSS</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pullquote-section wrap">
-      <p>Good design isn't decoration. It's <span class="text-accent">clarity</span>, built one small decision at a time &#10049;</p>
-    </section>
-
-    <section id="contact" class="contact-section">
-      <div class="contact-inner">
-        <h2>Let's make something real, together</h2>
-        <a class="contact-email" href="mailto:marthale2001@gmail.com">marthale2001@gmail.com</a>
-        <div class="contact-links">
-          <a href="https://www.linkedin.com/in/marthanle" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/marthanle" target="_blank" rel="noopener">GitHub</a>
-          <a href="assets/resume.pdf" download="Martha-Nguyen-Le-Resume.pdf">Resume</a>
-        </div>
-      </div>
-      <div class="marquee-strip">
-        <div class="marquee-track">${MARQUEE_ITEMS.repeat(4)}${MARQUEE_ITEMS.repeat(4)}</div>
-      </div>
-      <div class="contact-inner">
-        <div class="contact-foot">
-          <span>Martha Le &copy; ${YEAR}</span>
-        </div>
-      </div>
-    </section>
-  `;
+    <div class="proposal"><div class="wrap"><section class="edition"><div class="lead"><p class="eyebrow">How I work</p><h2>Questions I ask as I design</h2><p>A few moments that shaped what I built and how I tested it.</p></div><div>
+<a class="example" href="./closetmind.html#test"><span class="number">01</span><div><h3>What did they expect to happen?</h3><p>In a ClosetMind walkthrough, someone tapped the suggested outfit to see the pieces. My first prototype stopped there, so I added a detail view.</p><b>ClosetMind · Usability testing</b></div><span class="arrowlink">↗</span></a>
+<a class="example" href="./scrapster.html#match"><span class="number">02</span><div><h3>What changes after the first use?</h3><p>In Scrapster, cooking one dinner can change what’s possible tomorrow. I checked the same fried rice recipe before and after using up the rice.</p><b>Scrapster · Interaction design</b></div><span class="arrowlink">↗</span></a>
+<a class="example" href="./reporthub.html"><span class="number">03</span><div><h3>What needs to stay familiar?</h3><p>For Report Hub, I worked with UX to keep reports familiar as we moved them into a new platform. Before launch, I checked the build against Figma and tested the reporting flows.</p><b>Report Hub · Product & UX collaboration</b></div><span class="arrowlink">↗</span></a>
+</div></section>
+<section class="kit"><p class="eyebrow">My toolkit</p><div><div class="toolrow"><strong>Design & build</strong>Figma, Claude Design, Claude Code, HTML & CSS</div><div class="toolrow"><strong>Product delivery</strong>Jira, Confluence, User Acceptance Testing, Agile</div><div class="toolrow"><strong>Creative work</strong>Photography, Canva, Blender, Unreal Engine</div></div></section></div>
+<footer id="contact" class="hello"><div class="wrap"><div class="hellomain"><div><p class="eyebrow">Dallas, TX &nbsp; · &nbsp; Open to design roles</p><h2>Let’s talk.</h2><a class="email" href="mailto:marthale2001@gmail.com">marthale2001@gmail.com ↗</a></div>
+<svg class="card" viewBox="0 0 300 188" aria-hidden="true"><rect x="1" y="1" width="298" height="186" rx="5" fill="#faf1df"/><rect x="7" y="7" width="286" height="174" rx="2" stroke="#b67882" stroke-width="3" stroke-dasharray="9 7" fill="none"/><path d="M162 33v121m17-56h92m-92 21h92m-92 21h92" stroke="#b9ab9b"/><rect x="223" y="23" width="52" height="59" fill="#f1b8c8" stroke="#faf1df" stroke-dasharray="4 3" stroke-width="3"/><g fill="none" stroke="#5b4139" stroke-linecap="round" stroke-width="2"><circle cx="249" cy="52" r="17"/><path d="M243 45v4m11-4v4m-15 6q10 14 20 0"/></g><g fill="none" stroke="#875762" opacity=".7"><circle cx="215" cy="69" r="20"/><circle cx="215" cy="69" r="16"/><path d="M174 56q8-6 20 0t18 0m-38 6q8-6 20 0t18 0m-38 6q8-6 20 0t18 0"/></g><g fill="#4d3c36" class="sign"><text x="24" y="62" font-size="24">Thanks for</text><text x="24" y="89" font-size="24">stopping by!</text><text x="38" y="139" font-size="32" fill="#974f69">Martha</text></g><path d="M126 127 C114 114 110 131 127 140 C144 123 134 116 126 127Z" stroke="#974f69" stroke-width="1.6" fill="none"/></svg></div>
+<div class="bottom"><span>© 2026 Martha Le</span><a href="https://www.linkedin.com/in/marthanle">LinkedIn ↗</a><a href="https://github.com/marthanle">GitHub ↗</a><a href="assets/resume.pdf" download="Martha-Nguyen-Le-Resume.pdf">Résumé ↗</a><a href="#/">Back to top ↑</a></div></div></footer></div>`;
 }
 
 // ---- Case-study block renderers ----

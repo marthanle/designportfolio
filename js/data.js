@@ -2,6 +2,7 @@
 const PROJECTS = [
   {
     id: 'jpmc',
+    page: 'reporthub.html',
     tag: 'Enterprise Tool',
     title: 'JPMC Corporate Challenge: Report Hub',
     blurb: 'Helping event organizers retain access to essential reports during a platform migration.',
@@ -22,11 +23,12 @@ const PROJECTS = [
     tag: 'Mobile App',
     title: 'ClosetMind: Mindful Wardrobe App',
     blurb: 'Helping people build outfits from clothes they already own.',
-    role: 'UX Designer & Engineer',
+    role: 'UX Designer',
     page: 'closetmind.html',
   },
   {
     id: 'cafeminty',
+    page: 'cafeminty.html',
     tag: 'Brand & Web',
     title: 'Café Minty',
     blurb: 'A personal brand hub for the matcha and desserts I make at home.',
@@ -164,6 +166,7 @@ const PROJECTS = [
   },
   {
     id: '3d',
+    page: 'bubblipop.html',
     tag: '3D / Motion',
     title: 'BUBBLIPOP: 3D Modeling & Animation',
     blurb: 'Designing a fictional beverage can from a flat label to a modeled 3D object.',
@@ -208,6 +211,7 @@ const PROJECTS = [
   },
   {
     id: 'postcards',
+    page: 'postcards.html',
     tag: 'AI / Web',
     title: 'Postcards From Places I Love',
     blurb: 'Turning my own trip photos and notes into postcards you can flip, send, and share.',
