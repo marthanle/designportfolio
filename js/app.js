@@ -28,8 +28,8 @@ const COVERS = {
 };
 function projectCover(p) {
   const cover = COVERS[p.id];
-  if (!cover) return `<div class="project-cover report-cover"><div class="report-graphic"><small>ENTERPRISE PRODUCT</small><strong>Making reporting easier to access.</strong><div class="report-steps"><span>Discover needs</span><span>Scope essentials</span><span>Deliver &amp; validate</span></div></div></div>`;
-  return `<div class="project-cover cover-${cover.tone} ${cover.images.length > 1 ? 'cover-pair' : 'cover-single'}">${cover.images.map((path,i) => `<img src="${path}" alt="${escapeHtml(cover.label)}${cover.images.length > 1 ? ` (${i+1})` : ''}" loading="lazy" decoding="async">`).join('')}</div>`;
+  if (!cover) return `<div aria-hidden="true" class="project-cover report-cover"><div class="report-graphic"><small>ENTERPRISE PRODUCT</small><strong>Making reporting easier to access.</strong><div class="report-steps"><span>Discover needs</span><span>Scope essentials</span><span>Deliver &amp; validate</span></div></div></div>`;
+  return `<div aria-hidden="true" class="project-cover cover-${cover.tone} ${cover.images.length > 1 ? 'cover-pair' : 'cover-single'}">${cover.images.map((path,i) => `<img src="${path}" alt="${escapeHtml(cover.label)}${cover.images.length > 1 ? ` (${i+1})` : ''}" loading="lazy" decoding="async">`).join('')}</div>`;
 }
 function projectCard(p) {
   return `
@@ -98,7 +98,7 @@ function renderHome() {
 <section class="kit"><p class="eyebrow">My toolkit</p><div><div class="toolrow"><strong>Design & build</strong>Figma, Claude Design, Claude Code, HTML & CSS</div><div class="toolrow"><strong>Product delivery</strong>Jira, Confluence, User Acceptance Testing, Agile</div><div class="toolrow"><strong>Creative work</strong>Photography, Canva, Blender, Unreal Engine</div></div></section></div>
 <footer id="contact" class="hello"><div class="wrap"><div class="hellomain"><div><p class="eyebrow">Dallas, TX &nbsp; · &nbsp; Open to design roles</p><h2>Let’s talk.</h2><a class="email" href="mailto:marthale2001@gmail.com">marthale2001@gmail.com ↗</a></div>
 <svg class="card" viewBox="0 0 300 188" aria-hidden="true"><rect x="1" y="1" width="298" height="186" rx="5" fill="#faf1df"/><rect x="7" y="7" width="286" height="174" rx="2" stroke="#b67882" stroke-width="3" stroke-dasharray="9 7" fill="none"/><path d="M162 33v121m17-56h92m-92 21h92m-92 21h92" stroke="#b9ab9b"/><rect x="223" y="23" width="52" height="59" fill="#f1b8c8" stroke="#faf1df" stroke-dasharray="4 3" stroke-width="3"/><g fill="none" stroke="#5b4139" stroke-linecap="round" stroke-width="2"><circle cx="249" cy="52" r="17"/><path d="M243 45v4m11-4v4m-15 6q10 14 20 0"/></g><g fill="none" stroke="#875762" opacity=".7"><circle cx="215" cy="69" r="20"/><circle cx="215" cy="69" r="16"/><path d="M174 56q8-6 20 0t18 0m-38 6q8-6 20 0t18 0m-38 6q8-6 20 0t18 0"/></g><g fill="#4d3c36" class="sign"><text x="24" y="62" font-size="24">Thanks for</text><text x="24" y="89" font-size="24">stopping by!</text><text x="38" y="139" font-size="32" fill="#974f69">Martha</text></g><path d="M126 127 C114 114 110 131 127 140 C144 123 134 116 126 127Z" stroke="#974f69" stroke-width="1.6" fill="none"/></svg></div>
-<div class="bottom"><span>© 2026 Martha Le</span><a href="https://www.linkedin.com/in/marthanle">LinkedIn ↗</a><a href="https://github.com/marthanle">GitHub ↗</a><a href="assets/resume.pdf" download="Martha-Nguyen-Le-Resume.pdf">Résumé ↗</a><a href="#/">Back to top ↑</a></div></div></footer></div>`;
+<div class="bottom"><span>© 2026 Martha Le</span><a href="https://www.linkedin.com/in/marthanle">LinkedIn ↗</a><a href="https://github.com/marthanle">GitHub ↗</a><a href="assets/resume.pdf" download="Martha-Nguyen-Le-Resume.pdf">Résumé ↗</a><a href="#top">Back to top ↑</a></div></div></footer></div>`;
 }
 
 // ---- Case-study block renderers ----
