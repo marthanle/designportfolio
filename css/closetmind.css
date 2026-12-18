@@ -1,0 +1,147 @@
+h1 {
+  font-size: clamp(50px, 6.4vw, 90px);
+}
+.stage {
+  background: #e3dcd4;
+  aspect-ratio: 1.08;
+}
+.stage:before {
+  display: none;
+}
+.stage img,
+.stage img + img {
+  position: static;
+  transform: none;
+  width: 100%;
+  display: block;
+}
+.crop {
+  position: absolute;
+  width: 39%;
+  overflow: hidden;
+  border-radius: 13%/6.4%;
+  box-shadow: 0 16px 25px #1d150f40;
+  aspect-ratio: 0.464;
+  background: black;
+}
+.crop:first-child {
+  left: 9%;
+  top: 6%;
+}
+.crop:nth-child(2) {
+  right: 9%;
+  top: 18%;
+}
+.crop:first-child img {
+  width: 135%;
+  margin: -7% 0 0 -17.5%;
+}
+.crop:nth-child(2) img {
+  width: 134%;
+  margin: -6.5% 0 0 -17%;
+}
+.stage span {
+  position: absolute;
+  left: 9%;
+  bottom: 5%;
+  font:
+    700 clamp(9px, 0.9vw, 13px) "Space Grotesk",
+    sans-serif;
+  letter-spacing: 2px;
+}
+.stage span:last-child {
+  left: 53%;
+  top: 7%;
+}
+.intro {
+  max-width: 420px;
+}
+.spread {
+  background: #eeebe5;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5% 0;
+}
+.spread img {
+  width: 48%;
+  mix-blend-mode: multiply;
+}
+.spread img:only-child {
+  width: 55%;
+}
+.sheet {
+  background: #232220;
+  color: white;
+  padding: 9%;
+  border-radius: 22px;
+}
+.sheet small {
+  color: #eed1dc;
+}
+.sheet h2 {
+  font-size: 36px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-top: 1px solid #ffffff48;
+  font-size: 16px;
+}
+.row span {
+  color: #e7dad1;
+}
+.sheet p {
+  color: #e8dfd9;
+  font-size: 15px;
+}
+.sheet i {
+  display: block;
+  font: italic 26px Lora;
+  margin: 20px 0;
+}
+aside {
+  border-color: #ae7b91;
+  color: #743c55;
+}
+.buttons button {
+  font-size: 14px;
+}
+.sheet button {
+  color: #292320;
+  background: #faf8f5;
+  margin-top: 12px;
+}
+.sheet button:hover {
+  background: #edc9db;
+}
+button:focus-visible {
+  outline: 3px solid #ad6383;
+}
+[hidden] {
+  display: none !important;
+}
+.note {
+  font-size: 14px;
+  color: #736860;
+}
+@media (max-width: 800px) {
+  .stage {
+    aspect-ratio: 1.06;
+  }
+  .sheet {
+    padding: 7%;
+  }
+  .row {
+    font-size: 14px;
+  }
+  .stage span {
+    letter-spacing: 1px;
+  }
+  header {
+    gap: 24px;
+  }
+}

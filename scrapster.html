@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Scrapster · Martha Le</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Lora:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/study.css" />
+  </head>
+  <body class="sp">
+    <nav>
+      <b
+        ><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <circle cx="17" cy="17" r="17" fill="#efb6c9" />
+          <path
+            d="M12 10v4m10-4v4M8 19q9 15 18 0"
+            stroke="#292320"
+            stroke-linecap="round"
+            stroke-width="2.1"
+            fill="none"
+          /></svg
+        >Martha Le</b
+      ><a href="./#work">← Back to portfolio</a>
+    </nav>
+    <main>
+      <header>
+        <article>
+          <small>Product design &nbsp; / &nbsp; Mobile app</small>
+          <h1>Scrapster</h1>
+          <div class="intro">
+            What can I make for dinner with what’s already in my fridge?
+          </div>
+          <p>
+            Scrapster helps home cooks use up groceries before they go bad. I
+            designed the community feed and recipe import so people could see
+            how close they were to making a dish they liked.
+          </p>
+          <div class="buttons">
+            <a href="https://claude.ai/artifact/MdqKvPWuJiviWM4okmFUuR"
+              >Try my kitchen ↗</a
+            ><a href="https://claude.ai/artifact/UXmFzoUAbPrCfBs7eE1Vt1"
+              >Start fresh ↗</a
+            >
+          </div>
+        </article>
+        <div class="stage">
+          <img
+            class="phone"
+            src="assets/scrapster/kitchen.jpg"
+            alt="Kitchen inventory grouped by urgency"
+          /><img
+            class="phone"
+            src="assets/scrapster/community-feed.jpg"
+            alt="Community feed with Priya’s fried rice recipe"
+          />
+        </div>
+      </header>
+      <dl>
+        <div>
+          <dt>My role</dt>
+          <dd>Co-designer & developer</dd>
+        </div>
+        <div>
+          <dt>Teammate</dt>
+          <dd>Emma Martinez</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>10-week class project</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>Claude Design, Claude Code, React Native</dd>
+        </div>
+      </dl>
+      <div class="jump">
+        <a href="#brief">The brief ↓</a><a href="#mine">My contribution ↓</a
+        ><a href="#match">Try the recipe match ↓</a
+        ><a href="#system">Design system ↓</a><a href="#tour">Kitchen tour ↓</a>
+      </div>
+      <section class="full" id="brief">
+        <small>01 / The brief</small>
+        <h2>Three moments when food gets forgotten.</h2>
+        <p>
+          Emma and I designed for students and early-career renters cooking for
+          one or two on a budget. These were the scenarios we designed around.
+          We haven’t tested them with users yet.
+        </p>
+        <div class="tiles">
+          <div>
+            <h3>After a grocery run</h3>
+            A student gets home with new groceries. Which ones should they eat
+            first? The kitchen groups items by urgency so the answer is visible
+            at a glance.
+          </div>
+          <div>
+            <h3>At 6 p.m.</h3>
+            Someone cooking for one wants dinner without weighing a dozen
+            recipes. We lead with one dish that uses the most urgent items.
+          </div>
+          <div>
+            <h3>Before a trip</h3>
+            A renter wants to clear out the fridge before leaving. Matching a
+            saved recipe against the kitchen helps them see what they can use
+            up.
+          </div>
+        </div>
+      </section>
+      <section>
+        <div>
+          <button class="enlarge" onclick="zoom(this)">
+            <img
+              class="board"
+              alt="Three Home directions with savings, scanning and urgent ingredients"
+              src="assets/scrapster/homescreen-options.webp"
+            />Open the full design board ↗
+          </button>
+        </div>
+        <article>
+          <small>02 / Competitive review</small>
+          <h2>What should come first on Home?</h2>
+          <p>
+            We looked at SuperCook and Samsung Food while exploring
+            ingredient-based recipe search. I kept coming back to a tired cook
+            facing another list of choices.
+          </p>
+          <p>
+            We explored leading with a fridge scan, urgent items or money saved.
+            We picked the savings card so each return visit would show the value
+            of the last meal. The scan and kitchen stayed close by.
+          </p>
+        </article>
+      </section>
+      <section id="mine">
+        <div class="pair">
+          <img
+            class="phone"
+            src="assets/scrapster/community-feed.jpg"
+            alt="Feed sorted by ingredient match"
+          /><img
+            class="phone"
+            src="assets/scrapster/import-recipe.jpg"
+            alt="Import a recipe by pasting a link"
+          />
+        </div>
+        <article>
+          <small>03 / My design work</small>
+          <h2>Can I actually make this tonight?</h2>
+          <p>
+            A photo of fried rice might get me to tap. Knowing I already have
+            rice, eggs and soy sauce makes it a dinner option.
+          </p>
+          <p>
+            I put the ingredient match right on the feed card so cooks could
+            check it before opening a recipe. For recipes found elsewhere, I
+            designed a way to paste a link and check it against the same
+            kitchen.
+          </p>
+          <aside>
+            Emma and I defined the features together. I designed the community
+            feed and recipe import in Claude Design, including how people get
+            from a post to a recipe.
+          </aside>
+        </article>
+      </section>
+      <section>
+        <div>
+          <div class="panel">
+            <small>Example import · 4 ingredients</small>
+            <h3>Still need (1)</h3>
+            <p>＋ &nbsp; Scallions</p>
+            <hr />
+            <h3>Already in your kitchen (3)</h3>
+            <p>✓ &nbsp; Cooked rice</p>
+            <p>✓ &nbsp; Eggs</p>
+            <p>✓ &nbsp; Soy sauce</p>
+          </div>
+          <figcaption>
+            Illustrative ingredient list based on my import design. This example
+            uses sample data.
+          </figcaption>
+        </div>
+        <article>
+          <small>04 / Recipe import</small>
+          <h2>One question, two ways in.</h2>
+          <p>
+            When I’m scrolling through the feed, a quick count helps me decide
+            whether to open a recipe. When I’ve already picked one from a link,
+            I want a shopping list.
+          </p>
+          <p>
+            I designed the import result to put missing items first. The
+            ingredients on hand sit below, so the cook can double-check the
+            match before saving.
+          </p>
+        </article>
+      </section>
+      <section id="match">
+        <article>
+          <small>05 / Interactive example</small>
+          <h2>Same recipe, different kitchen.</h2>
+          <p>
+            In the demo, Priya’s fried rice matches three ingredients in my
+            kitchen. Then I cook a spinach skillet and use up the rice.
+          </p>
+          <p>
+            When I open Priya’s recipe again, rice is now marked as something I
+            need. The recipe stays the same, but the match changes with my
+            kitchen.
+          </p>
+          <div class="buttons">
+            <button aria-pressed="true" onclick="show(0)">Before cooking</button
+            ><button aria-pressed="false" onclick="show(1)">
+              After cooking
+            </button>
+          </div>
+          <aside aria-live="polite">
+            3 of 9 ingredients on hand · Rice, eggs and soy sauce
+          </aside>
+        </article>
+        <div class="single">
+          <img
+            class="phone"
+            src="assets/scrapster/fried-rice-before.jpg"
+            alt="Fried rice with rice marked as on hand"
+          /><img
+            class="phone"
+            style="display: none"
+            src="assets/scrapster/fried-rice-after.jpg"
+            alt="Fried rice with rice marked as needed"
+          />
+        </div>
+      </section>
+      <section>
+        <div>
+          <button class="enlarge" onclick="zoom(this)">
+            <img
+              class="board"
+              src="assets/scrapster/recipe-results-options.webp"
+              alt="Three recipe results concepts showing a single recommendation, ranked list and comparison"
+            />Open the full design board ↗
+          </button>
+        </div>
+        <article>
+          <small>06 / A team decision</small>
+          <h2>How much choice helps at dinner?</h2>
+          <p>
+            We explored three ways to show recipes. A ranked list made browsing
+            easy. A comparison helped explain the tradeoffs. Both asked cooks to
+            weigh several options before getting started.
+          </p>
+          <p>
+            We chose one featured dish with two alternatives. The main card
+            explains which groceries it uses up, and cooks can switch if they’re
+            in the mood for something else.
+          </p>
+        </article>
+      </section>
+      <section id="system">
+        <article>
+          <small>07 / Design system</small>
+          <h2>Make urgency easy to read.</h2>
+          <p>
+            We compared a light serif direction, a bold dark treatment and a
+            lighter layout with green cards. We chose Space Grotesk, forest
+            green and a lime accent for savings.
+          </p>
+          <p>
+            In the kitchen, color is only one cue. “Use now,” “This week” and
+            “Keeps a while” let someone scan the list without decoding the
+            colored bars.
+          </p>
+          <div class="colors">
+            <div style="--c: #1f6f4e">#1F6F4E</div>
+            <div style="--c: #c9f24d">#C9F24D</div>
+            <div style="--c: #f6f7f4">#F6F7F4</div>
+            <div style="--c: #14171a">#14171A</div>
+          </div>
+        </article>
+        <div>
+          <button class="enlarge" onclick="zoom(this)">
+            <img
+              class="board"
+              alt="The three Scrapster typography and color explorations"
+              src="assets/scrapster/typography-1a-1b-1c.webp"
+            />Open the full design board ↗
+          </button>
+        </div>
+      </section>
+      <section class="full">
+        <small>08 / Iteration</small>
+        <h2>What we changed after comparing drafts.</h2>
+        <div class="tiles">
+          <div>
+            <h3>Kept the simpler card</h3>
+            We tried a receipt-style savings card with stamped date labels. The
+            extra borders and stamps competed with the food list, so we kept the
+            original card.
+          </div>
+          <div>
+            <h3>Pinned the next action</h3>
+            We moved Cook from this list above the tab bar. Someone with a long
+            grocery list can start dinner without scrolling to the bottom.
+          </div>
+          <div>
+            <h3>Made the small text clearer</h3>
+            We darkened the urgency copy and enlarged the detail text and tab
+            labels. A cook should be able to spot the spinach that needs
+            attention today.
+          </div>
+        </div>
+      </section>
+      <section>
+        <article>
+          <small>09 / Designing for mistakes</small>
+          <h2>What if the scan gets it wrong?</h2>
+          <p>
+            An extra bag of spinach in the app could throw off every recipe
+            match. We added a review step before a scan changes the kitchen.
+          </p>
+          <p>
+            When an item looks familiar, the cook can merge it with an existing
+            item, keep both or skip it.
+          </p>
+          <aside>
+            We used sample scan results in the prototype. We didn’t test live
+            image recognition.
+          </aside>
+        </article>
+        <div class="pair">
+          <img
+            class="phone"
+            src="assets/scrapster/prototype-confirm-new-since-sunday.webp"
+            alt="Review suggested updates before saving"
+          /><img
+            class="phone"
+            src="assets/scrapster/kitchen.jpg"
+            alt="Saved kitchen with Cook from this list button"
+          />
+        </div>
+      </section>
+      <section class="full" id="tour">
+        <small>10 / Prototype walkthrough</small>
+        <h2>From an empty fridge to the next dinner.</h2>
+        <p>
+          The new-user demo starts at zero. The returning demo uses a sample
+          kitchen so you can try cooking without entering a grocery list.
+        </p>
+        <div class="walk">
+          <div>
+            <button aria-pressed="true" onclick="step(0)">
+              01 &nbsp; Start fresh</button
+            ><button aria-pressed="false" onclick="step(1)">
+              02 &nbsp; Decide what goes first</button
+            ><button aria-pressed="false" onclick="step(2)">
+              03 &nbsp; Mark dinner as cooked</button
+            ><button aria-pressed="false" onclick="step(3)">
+              04 &nbsp; Check what remains
+            </button>
+            <div aria-live="polite">
+              <p>
+                The first kitchen gives two ways to begin. Take a fridge photo
+                or enter one ingredient by hand.
+              </p>
+              <p hidden>
+                In the returning demo, spinach and scallions are in Use now. The
+                kitchen has six items and the monthly total is $32.10.
+              </p>
+              <p hidden>
+                The skillet uses spinach, scallions and rice. The confirmation
+                shows a simulated $4.20 saved, bringing the sample total to
+                $36.30.
+              </p>
+              <p hidden>
+                Feta, eggs and soy sauce stay in the kitchen. The next recipe
+                match reflects the three items that are left.
+              </p>
+            </div>
+          </div>
+          <div class="frame">
+            <img
+              class=""
+              src="assets/scrapster/newuser-kitchen.webp"
+              alt="Start fresh"
+            /><img
+              class=""
+              src="assets/scrapster/returning-kitchen.webp"
+              alt="Decide what goes first"
+              hidden
+            /><img
+              class=""
+              src="assets/scrapster/dinner-saved.jpg"
+              alt="Mark dinner as cooked"
+              hidden
+            /><img
+              class=""
+              src="assets/scrapster/kitchen-after.jpg"
+              alt="Check what remains"
+              hidden
+            />
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="panel">
+          <small>What I’d test next</small>
+          <h3>Does a match mean dinner is doable?</h3>
+          <p>
+            I’d ask cooks to choose a meal and name what they still need to buy.
+            I’d compare two versions of the feed label and check which leads to
+            fewer missed ingredients.
+          </p>
+          <hr />
+          <p><b>A</b> &nbsp; Uses 3 things you have</p>
+          <p><b>B</b> &nbsp; You need 6 more</p>
+        </div>
+        <article>
+          <small>11 / Working with AI</small>
+          <h2>What the demo can tell us.</h2>
+          <p>
+            I used Claude Design to work through the feed and import screens. We
+            built the app with React Native. The demos use sample answers so we
+            can show the interaction without a live model.
+          </p>
+          <p>
+            That lets us check whether the kitchen updates after dinner. It
+            doesn’t tell us whether a real photo scan is accurate or how much
+            money anyone saved.
+          </p>
+        </article>
+      </section>
+      <section class="end">
+        <article>
+          <small>12 / Reflection</small>
+          <h2>The feed has to keep up with dinner.</h2>
+          <p>
+            The most useful check for my design was opening the same recipe
+            twice. Once the rice was gone, a badge that still counted it would
+            have made the whole kitchen feel unreliable. I’d use that same
+            before-and-after check whenever I design around changing
+            information.
+          </p>
+        </article>
+        <div>
+          <p>
+            <a href="https://claude.ai/artifact/MdqKvPWuJiviWM4okmFUuR"
+              >Explore Martha’s kitchen ↗</a
+            >
+          </p>
+          <p>
+            <a href="https://claude.ai/artifact/UXmFzoUAbPrCfBs7eE1Vt1"
+              >Try the new-user flow ↗</a
+            >
+          </p>
+        </div>
+      </section>
+      <footer>
+        <b>Scrapster</b
+        ><a href="https://github.com/marthanle/CRCP6370Scrapster"
+          >View project on GitHub ↗</a
+        ><a href="closetmind.html">Next project · ClosetMind →</a>
+      </footer>
+    </main>
+    <dialog>
+      <button onclick="this.parentElement.close()">Close ×</button
+      ><img alt="Enlarged design board" />
+    </dialog>
+    <script src="js/study.js"></script>
+  </body>
+</html>

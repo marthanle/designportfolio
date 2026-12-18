@@ -33,7 +33,7 @@ function projectCover(p) {
 }
 function projectCard(p) {
   return `
-    <a class="project-card" href="#/case/${p.id}">
+    <a class="project-card" href="${p.page || `#/case/${p.id}`}">
       ${projectCover(p)}
       <div class="project-body">
         <span class="tag-chip">${escapeHtml(p.role)}</span>
@@ -490,7 +490,7 @@ function renderCase(project) {
       ${learnedHtml}
       <div class="next-project">
         <p class="label">Next Project</p>
-        <a href="#/case/${next.id}">${escapeHtml(next.title)} &rarr;</a>
+        <a href="${next.page || `#/case/${next.id}`}">${escapeHtml(next.title)} &rarr;</a>
       </div>
     </div>`;
 }
@@ -511,6 +511,11 @@ function render() {
   const caseMatch = hash.match(/^#\/case\/([\w-]+)/);
   if (caseMatch) {
     const project = PROJECTS.find(p => p.id === caseMatch[1]);
+    // Keep incoming links to the original hash-based case studies working.
+    if (project?.page) {
+      window.location.replace(project.page);
+      return;
+    }
     if (project) {
       app.innerHTML = renderCase(project);
       navHome.classList.add('hidden');

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ClosetMind · Martha Le</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Lora:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/study.css" />
+    <link rel="stylesheet" href="css/closetmind.css" />
+  </head>
+  <body class="cm">
+    <nav>
+      <b
+        ><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <circle cx="17" cy="17" r="17" fill="#efb6c9" />
+          <path
+            d="M12 10v4m10-4v4M8 19q9 15 18 0"
+            stroke="#292320"
+            stroke-linecap="round"
+            stroke-width="2.1"
+            fill="none"
+          /></svg
+        >Martha Le</b
+      ><a href="./#work">← Back to portfolio</a>
+    </nav>
+
+    <main>
+      <header>
+        <article>
+          <small>Product design &nbsp; / &nbsp; iOS prototype</small>
+          <h1>ClosetMind</h1>
+          <div class="intro">
+            A full closet. Why do I keep wearing the same three outfits?
+          </div>
+          <p>
+            I designed ClosetMind to help people turn a saved look into an
+            outfit they can wear today, starting with the clothes they already
+            own.
+          </p>
+          <div class="buttons">
+            <a href="https://claude.ai/artifact/ErZBiT9XuuUkdXEHQbSWG8"
+              >Try the prototype ↗</a
+            ><a href="#test">See what changed ↓</a>
+          </div>
+        </article>
+        <div class="stage">
+          <div class="crop">
+            <img
+              src="assets/closetmind/home.webp"
+              alt="ClosetMind daily suggestion and saved outfits"
+            />
+          </div>
+          <div class="crop">
+            <img
+              src="assets/closetmind/inspo-detail.webp"
+              alt="Inspiration matched with pieces from the wardrobe"
+            />
+          </div>
+          <span></span><span>INSPO MATCH</span>
+        </div>
+      </header>
+      <dl>
+        <div>
+          <dt>My role</dt>
+          <dd>Solo UX designer</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>One semester</dd>
+        </div>
+        <div>
+          <dt>Course</dt>
+          <dd>Principles of Digital Design</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>Claude Design, Claude Code, Figma</dd>
+        </div>
+      </dl>
+      <div class="jump">
+        <a href="#research">Research ↓</a><a href="#ideas">Exploration ↓</a
+        ><a href="#system">Design system ↓</a
+        ><a href="#test">Testing & iteration ↓</a
+        ><a href="#tour">Screen tour ↓</a>
+      </div>
+      <section>
+        <article>
+          <small>01 / The brief</small>
+          <h2>Getting dressed on a busy morning.</h2>
+          <p>
+            I designed for someone who saves outfit ideas, has a full wardrobe
+            and still reaches for the same jeans when time is short. Cataloging
+            every item is work. What makes that effort worthwhile?
+          </p>
+          <aside>
+            How might I help someone turn a photo they love into a look they can
+            put together before leaving home?
+          </aside>
+        </article>
+        <div class="panel">
+          <small>Two ways to start</small>
+          <h3>I want something different.</h3>
+          <p>Open a saved photo and find the closest pieces in my closet.</p>
+          <hr />
+          <h3>I need to leave in ten minutes.</h3>
+          <p>Check today’s suggestion or pull up a look I know works.</p>
+        </div>
+      </section>
+      <section class="full" id="research">
+        <small>02 / Competitive review</small>
+        <h2>What would make me open another wardrobe app?</h2>
+        <div class="tiles">
+          <div>
+            <h3>Alta Daily</h3>
+            The avatar try-on stood out in my review. I wanted a more direct way
+            to break an inspiration photo down into things I could actually pull
+            off a hanger.
+          </div>
+          <div>
+            <h3>Whering</h3>
+            I liked the emphasis on wearing more of what I own. The effort of
+            preparing clothing photos made me think about how much setup I was
+            asking for.
+          </div>
+          <div>
+            <h3>My direction</h3>
+            I focused on matching a look and rewearing a favorite. I left
+            virtual try-on out of the first prototype so I could work through
+            those two tasks.
+          </div>
+        </div>
+      </section>
+      <section id="ideas">
+        <div>
+          <div class="compare">
+            <div>
+              <div class="key">Direction A</div>
+              <strong>All matches</strong>
+              <div class="item">Ivory blouse</div>
+              <div class="item" style="--c: #b7c3ce">Blue shirt</div>
+              <div class="item" style="--c: #99958a">Gray knit</div>
+              <div class="item" style="--c: #473e36">Trousers</div>
+              <div class="item" style="--c: #292320">Loafers</div>
+            </div>
+            <div>
+              <div class="key">Selected</div>
+              <strong>Best match</strong>
+              <div class="item">Ivory blouse <b>✓</b></div>
+              <button
+                aria-expanded="false"
+                onclick="
+                  let x = this.nextElementSibling;
+                  x.hidden = !x.hidden;
+                  this.setAttribute('aria-expanded', !x.hidden);
+                  this.textContent = x.hidden
+                    ? '2 alternatives'
+                    : 'Hide options';
+                "
+              >
+                2 alternatives
+              </button>
+              <div hidden>
+                <div class="item" style="--c: #b7c3ce">Blue shirt</div>
+                <div class="item" style="--c: #99958a">Gray knit</div>
+              </div>
+              <div class="item" style="--c: #473e36">Trousers <b>✓</b></div>
+              <div class="item" style="--c: #292320">Loafers <b>✓</b></div>
+            </div>
+          </div>
+          <figcaption>
+            Recreated layout comparison with example items. Try “2
+            alternatives.”
+          </figcaption>
+        </div>
+        <article>
+          <small>03 / Exploration</small>
+          <h2>How many matches should I show?</h2>
+          <p>
+            Showing every similar top, skirt and shoe made it easy to compare
+            pieces. It also meant assembling an outfit from scratch every time.
+          </p>
+          <p>
+            I chose one match per piece with alternatives a tap away. Someone in
+            a hurry can scan the look. Someone who loves planning can still swap
+            the blouse.
+          </p>
+        </article>
+      </section>
+      <section id="system">
+        <article>
+          <small>04 / Design system</small>
+          <h2>A wardrobe that reads like a magazine.</h2>
+          <p>
+            I wanted the clothes to have the most visual weight. I chose a
+            near-black frame, warm paper and fine dividers. A serif title marks
+            the page, while small uppercase labels separate categories from
+            garment names.
+          </p>
+          <p>
+            The same filter pills and checkmarks appear across the collection. I
+            started documenting these choices in Figma.
+          </p>
+        </article>
+        <div class="visual">
+          <div class="mast">Wardrobe</div>
+          <div class="paper">
+            <div class="key">Browse by category</div>
+            <div class="chips">
+              <span>All</span><span>Tops</span><span>Bottoms</span
+              ><span>Shoes</span>
+            </div>
+            <div class="item">Ivory crepe blouse <b>✓</b></div>
+            <div class="item" style="--c: #433632">
+              Leather loafers <b>✓</b>
+            </div>
+          </div>
+          <div class="colors">
+            <div style="--c: #0c0b0a">#0C0B0A</div>
+            <div style="--c: #1b1916">#1B1916</div>
+            <div style="--c: #e2dfd6">#E2DFD6</div>
+            <div style="--c: #faf9f7">#FAF9F7</div>
+          </div>
+          <figcaption>
+            Component study · Newsreader with a system sans serif in the app.
+            This preview uses a serif fallback.
+          </figcaption>
+        </div>
+      </section>
+      <section class="full">
+        <small>05 / Feedback</small>
+        <h2>Four conversations, different questions.</h2>
+        <div class="tiles">
+          <div>
+            <h3>Product manager</h3>
+            In a walkthrough, she chose the photo option under + and expected a
+            saved look to appear on Home. She also found a dead end in the
+            suggestion card.
+          </div>
+          <div>
+            <h3>Software engineer</h3>
+            He understood the checkmarks as pieces he owned and alternatives as
+            similar items. He wondered what Rediscover would show a first-time
+            user.
+          </div>
+          <div>
+            <h3>Outfit planner</h3>
+            She wanted brand and color filters, style tags and automatic tagging
+            from purchase emails. It made me question how much manual entry
+            people would tolerate.
+          </div>
+          <div>
+            <h3>Design mentor</h3>
+            In a separate portfolio critique, she asked to see the options I
+            ruled out. That’s why I’ve included both matching layouts and the
+            change to Home.
+          </div>
+        </div>
+      </section>
+      <section id="test">
+        <div>
+          <div class="spread" id="before">
+            <img
+              src="assets/closetmind/home.webp"
+              alt="The suggestion card on Home"
+            />
+          </div>
+          <div class="sheet" hidden id="after">
+            <small>Outfit detail &nbsp; / &nbsp; 72°F</small>
+            <h2>Casual Tuesday</h2>
+            <div class="row">Cashmere knit<span>Uniqlo</span></div>
+            <div class="row">Tailored shorts<span>Aritzia</span></div>
+            <div class="row">Leather loafers<span>Mango</span></div>
+            <div class="row">Structured tote<span>Polène</span></div>
+            <p>
+              From here, the wearer can choose “Wear this today” or regenerate
+              the outfit.
+            </p>
+            <button onclick="switchView(0)">← Back to home</button>
+          </div>
+          <div class="note" id="caption" aria-live="polite">
+            Original home screen · The card had no detail view.
+          </div>
+        </div>
+        <article>
+          <small>06 / Design iteration</small>
+          <h2>Two people, the same first tap.</h2>
+          <p>
+            In two informal walkthroughs, a product manager and a software
+            engineer both went straight to Today’s Suggestion to find an outfit.
+            The product manager tapped the card expecting details. The first
+            prototype stopped there.
+          </p>
+          <p>
+            I made the card open a breakdown of the look. Now someone can check
+            each piece, wear the outfit today or ask for another suggestion.
+          </p>
+          <div class="buttons">
+            <button aria-pressed="true" onclick="switchView(0)">
+              Original card</button
+            ><button aria-pressed="false" onclick="switchView(1)">
+              See the change →
+            </button>
+          </div>
+          <aside>
+            Both participants also looked in Saved Outfits. I kept it just below
+            the daily suggestion so a familiar outfit is easy to find.
+          </aside>
+        </article>
+      </section>
+      <section class="full" id="tour">
+        <small>07 / Final prototype</small>
+        <h2>From one new piece to a complete look.</h2>
+        <p>
+          Explore the prototype screens below. The neutral tiles are
+          placeholders for clothing photos. The prototype has no backend.
+        </p>
+        <div class="walk">
+          <div>
+            <button aria-pressed="true" onclick="step(0)">
+              01 &nbsp; Add a piece</button
+            ><button aria-pressed="false" onclick="step(1)">
+              02 &nbsp; Check the details</button
+            ><button aria-pressed="false" onclick="step(2)">
+              03 &nbsp; Browse the wardrobe</button
+            ><button aria-pressed="false" onclick="step(3)">
+              04 &nbsp; Choose inspiration</button
+            ><button aria-pressed="false" onclick="step(4)">
+              05 &nbsp; Check the match
+            </button>
+            <div aria-live="polite">
+              <p>
+                A photo works for clothes on a hanger. A barcode or a link gives
+                someone another way to start when the item isn’t nearby.
+              </p>
+              <p hidden>
+                Review the name, brand, category, size and color before saving.
+                Automatic tagging from email remains an idea.
+              </p>
+              <p hidden>
+                A category filter narrows the collection. Favorites make it
+                easier to come back to a piece.
+              </p>
+              <p hidden>
+                A uniform grid lets the photos carry the story. Opening one
+                photo brings the matching pieces into focus.
+              </p>
+              <p hidden>
+                Look for checkmarks, compare alternatives and identify any gaps
+                before saving the outfit.
+              </p>
+            </div>
+          </div>
+          <div class="frame">
+            <img
+              class=""
+              src="assets/closetmind/add-item.webp"
+              alt="Add a piece"
+            /><img
+              class=""
+              src="assets/closetmind/item-detail.webp"
+              alt="Check the details"
+              hidden
+            /><img
+              class=""
+              src="assets/closetmind/wardrobe.webp"
+              alt="Browse the wardrobe"
+              hidden
+            /><img
+              class=""
+              src="assets/closetmind/inspo-grid.webp"
+              alt="Choose inspiration"
+              hidden
+            /><img
+              class=""
+              src="assets/closetmind/inspo-detail.webp"
+              alt="Check the match"
+              hidden
+            />
+          </div>
+        </div>
+      </section>
+      <section>
+        <article>
+          <small>08 / Working with AI</small>
+          <h2>Where I made the call.</h2>
+          <p>
+            I used Claude Design and Claude Code to prototype screens and
+            compare layouts. I chose which actions belonged on each screen. On
+            the item page, for example, I kept Edit details and removed a
+            redundant three-dot menu.
+          </p>
+          <p>
+            The first version looked complete until someone tried to open the
+            suggested outfit. That tap gave me a better test for a finished
+            screen. Can someone take the next step they expect?
+          </p>
+        </article>
+        <div class="spread">
+          <img
+            src="assets/closetmind/wardrobe.webp"
+            alt="Filterable wardrobe"
+          /><img
+            src="assets/closetmind/mira.webp"
+            alt="Mira styling assistant"
+          />
+        </div>
+      </section>
+      <section class="end">
+        <article>
+          <small>09 / Reflection</small>
+          <h2>What happens on day one?</h2>
+          <p>
+            I’d test an empty wardrobe with first-time users. Does a short
+            explanation of Rediscover help more than an invitation to add a
+            first piece?
+          </p>
+          <p>
+            I’d also ask people to choose a work outfit using the updated card.
+            I haven’t tested whether the detail view makes that decision easier
+            yet.
+          </p>
+          <a href="https://claude.ai/artifact/ErZBiT9XuuUkdXEHQbSWG8"
+            >Open the interactive prototype ↗</a
+          >
+        </article>
+        <p>
+          In the prototype, choose Screens, then Home. Tap Casual Tuesday to see
+          the four pieces and the options to wear or regenerate the look.
+        </p>
+      </section>
+      <footer>
+        <b>ClosetMind</b
+        ><a href="https://github.com/marthanle/ClosetMind"
+          >View design files on GitHub ↗</a
+        ><a href="./#/case/jpmc">Next project · Report Hub →</a>
+      </footer>
+    </main>
+    <dialog>
+      <button onclick="this.parentElement.close()">Close ×</button
+      ><img alt="Enlarged design board" />
+    </dialog>
+    <script src="js/study.js"></script>
+  </body>
+</html>
