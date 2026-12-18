@@ -22,7 +22,7 @@ const PROJECTS = [
     tag: 'Mobile App',
     title: 'ClosetMind: Mindful Wardrobe App',
     blurb: 'Helping people build outfits from clothes they already own.',
-    role: 'UX Designer & Engineer',
+    role: 'UX Designer',
     page: 'closetmind.html',
   },
   {
