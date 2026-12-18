@@ -1,16 +1,16 @@
 :root {
-  --ink: oklch(23% 0.02 50);
+  --ink: #292320;
   --ink-70: oklch(46% 0.02 50);
   --ink-80: oklch(38% 0.02 50);
   --ink-90: oklch(30% 0.02 50);
-  --bg: oklch(99.5% 0.002 65);
-  --surface: oklch(99% 0.004 65);
+  --bg: #FAF8F5;
+  --surface: var(--bg);
   --glass-bg: oklch(100% 0 0 / 0.22);
   --glass-border: rgba(255, 255, 255, 0.85);
   --chip: oklch(97% 0.006 60);
   --border: oklch(89% 0.015 60);
 
-  --accent: oklch(75% 0.09 345);
+  --accent: #99506F;
   --accent-soft-bg: oklch(95% 0.03 345);
   --accent-soft-text: oklch(50% 0.09 345);
 
@@ -31,19 +31,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Ambient color mesh behind the hero. Sizes are percentages so the glow scales
-   with the screen instead of hugging the corners on wide monitors. */
+/* Soft blush behind the portrait. */
 .mesh-zone {
   position: relative; isolation: isolate;
-  background:
-    radial-gradient(62% 90% at 0% 0%, oklch(85% 0.11 345 / 0.62), transparent 68%),
-    radial-gradient(58% 85% at 100% 4%, oklch(83% 0.10 260 / 0.55), transparent 68%),
-    radial-gradient(55% 75% at 6% 96%, oklch(87% 0.09 305 / 0.45), transparent 68%),
-    radial-gradient(60% 80% at 100% 98%, oklch(88% 0.10 40 / 0.5), transparent 68%),
-    var(--bg);
+  background: radial-gradient(ellipse 29% 53% at 80% 48%, #f3d6da, transparent), var(--bg);
+}
+@media (max-width: 640px) {
+  .mesh-zone { background: radial-gradient(ellipse 52% 26% at 25% 82%, #f3d6da, transparent), var(--bg); }
 }
 .mesh-zone::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; z-index: -1; pointer-events: none;
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 130px; z-index: -1; pointer-events: none;
   background: linear-gradient(to bottom, transparent, var(--bg));
 }
 
@@ -60,7 +57,7 @@ ul { list-style: none; }
 .site-header {
   position: sticky; top: 0; z-index: 50;
   backdrop-filter: blur(12px);
-  background: oklch(99.5% 0.002 65 / 0.85);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
   padding: 20px 56px;
   display: flex; justify-content: space-between; align-items: center;
@@ -504,4 +501,64 @@ ul { list-style: none; }
   .philosophy-section { padding-block: 72px 90px; }
   .contact-section { padding: 72px 24px 40px; }
   .contact-inner h2 { font-size: 30px; }
+}
+
+
+/* Recruiter-facing portfolio refresh */
+:root { --accent-soft-text: #773a60; }
+.hero { padding-block: 76px 68px; gap: 40px; }
+.hero-copy { gap: 18px; }
+.hero-desc { max-width: 590px; }
+.hero h1 { max-width: 720px; }
+.work-section { padding-top: 40px; }
+.section-head { margin-bottom: 28px; }
+.creative-head { margin-top: 72px; }
+.project-card { background: var(--surface); border: 1px solid var(--border); backdrop-filter: none; }
+.project-card:hover { transform: translateY(-4px); }
+.project-cover { height: 264px; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 26px; border-bottom: 1px solid var(--border); background: #f4eeee; }
+.project-cover img { min-width: 0; max-height: 100%; object-fit: contain; display: block; border-radius: 8px; filter: drop-shadow(0 9px 12px #0002); }
+.cover-pair img { height: 100%; width: 43%; object-fit: contain; }
+.cover-single img { max-width: 100%; height: 100%; width: auto; }
+.cover-grocer { background: #e2ece0; }
+.cover-wardrobe { background: #eae5de; }
+.cover-cafe { background: #e6e8d9; }
+.cover-travel { background: #dce8eb; }
+.cover-bubbli { background: #f8e3e5; }
+.report-cover { background: #e7e9ef; justify-content: flex-start; }
+.report-graphic { width: 100%; max-width: 500px; margin: auto; display: grid; gap: 14px; padding: 20px; border: 1px solid #d0d4e0; background: #ffffffca; border-radius: 12px; }
+.report-graphic small { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #4b5268; }
+.report-graphic strong { font-family: 'Lora', serif; font-size: clamp(20px, 4vw, 28px); line-height: 1.2; }
+.report-steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.report-steps span { background: #e7e9ef; color: #343b50; padding: 6px 8px; font-size: 11px; border-radius: 5px; }
+.project-card:focus-visible, a:focus-visible { outline: 3px solid #8b466e; outline-offset: 4px; }
+.case-preview { margin: 26px 0 48px; }
+.case-preview .project-cover { height: 380px; border-radius: 20px; border: 1px solid var(--border); }
+@media (max-width: 640px) {
+  .hero { padding-block: 38px 42px; gap: 24px; }
+  .hero-photo-wrap { width: 150px; height: 150px; }
+  .hero-photo { width: 150px; height: 150px; }
+  .project-cover { height: 220px; padding: 16px; gap: 10px; }
+  .case-preview .project-cover { height: 270px; padding: 16px; }
+  .project-body { padding: 22px; }
+  .report-graphic { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Image-led project cards. Keep the case-study galleries unchanged. */
+.project-card { box-shadow: none; }
+.project-card .project-body { gap: 9px; padding: 22px 24px; }
+.project-card .project-cover { height: 310px; }
+.project-card .cover-pair { gap: 16px; padding: 22px 0 0; align-items: flex-start; }
+.project-card .cover-pair img { width: auto; height: 117%; max-height: none; }
+.project-card .cover-pair img + img { margin-top: 25px; }
+.project-card .view-link { margin-top: auto; padding-top: 6px; }
+.project-card .cover-single img { height: auto; width: 94%; }
+.project-card .cover-single { padding: 14px; }
+.project-card .tag-chip { max-width: 100%; }
+@media (max-width: 480px) {
+  .project-card .project-cover { height: clamp(210px, 68vw, 310px); }
+  .project-card .cover-pair { gap: 10px; }
+  .project-card .project-body { padding: 18px; }
 }
