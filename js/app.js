@@ -16,11 +16,25 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;');
 }
 
-function projectCard(p, index) {
-  const num = String(index + 1).padStart(2, '0');
+const FEATURED_IDS = ['scrapster', 'closet', 'jpmc', 'cafeminty'];
+const CREATIVE_IDS = ['postcards', '3d'];
+const PROJECT_ORDER = [...FEATURED_IDS, ...CREATIVE_IDS];
+const COVERS = {
+  scrapster: { tone: 'grocer', images: ['assets/scrapster/returning-home.webp', 'assets/scrapster/prototype-recipe-result.webp'], label: 'Scrapster home and recipe result' },
+  closet: { tone: 'wardrobe', images: ['assets/closetmind/home.webp', 'assets/closetmind/wardrobe.webp'], label: 'ClosetMind home and wardrobe' },
+  cafeminty: { tone: 'cafe', images: ['assets/cafeminty/screen-hero.webp'], label: 'Café Minty homepage' },
+  postcards: { tone: 'travel', images: ['assets/postcards/home.webp'], label: 'Travel postcard collection' },
+  '3d': { tone: 'bubbli', images: ['assets/3d/final-render-label.webp'], label: 'Bubblipop rendered can' },
+};
+function projectCover(p) {
+  const cover = COVERS[p.id];
+  if (!cover) return `<div class="project-cover report-cover"><div class="report-graphic"><small>ENTERPRISE PRODUCT</small><strong>Making reporting easier to access.</strong><div class="report-steps"><span>Discover needs</span><span>Scope essentials</span><span>Deliver &amp; validate</span></div></div></div>`;
+  return `<div class="project-cover cover-${cover.tone} ${cover.images.length > 1 ? 'cover-pair' : 'cover-single'}">${cover.images.map((path,i) => `<img src="${path}" alt="${escapeHtml(cover.label)}${cover.images.length > 1 ? ` (${i+1})` : ''}" loading="lazy" decoding="async">`).join('')}</div>`;
+}
+function projectCard(p) {
   return `
     <a class="project-card" href="#/case/${p.id}">
-      <span class="project-card-num">${num}</span>
+      ${projectCover(p)}
       <div class="project-body">
         <span class="tag-chip">${escapeHtml(p.tag)}</span>
         <h3>${escapeHtml(p.title)}</h3>
@@ -41,22 +55,23 @@ function projectCard(p, index) {
 }
 
 function renderHome() {
-  const cards = PROJECTS.map(projectCard).join('');
+  const cards = FEATURED_IDS.map(id => projectCard(PROJECTS.find(p => p.id === id))).join('');
+  const creativeCards = CREATIVE_IDS.map(id => projectCard(PROJECTS.find(p => p.id === id))).join('');
   return `
     <section class="mesh-zone">
       <div class="hero wrap">
         <div class="hero-copy">
           <div class="badge"><span class="badge-dot"></span>Open to new opportunities</div>
-          <h1>Hi, I'm Martha, a product mind learning to design, build, and <span class="accent">make things real</span> &#10022;</h1>
-          <p class="hero-role">Sr. Product Associate, based in Dallas</p>
-          <p class="hero-desc">Surrounded by people who design and code for a living, I caught the bug, and now I'm learning to build my own ideas instead of just managing everyone else's.</p>
+          <h1>Hi, I'm Martha. I bring a product mindset to <span class="accent">human-centered design.</span></h1>
+          <p class="hero-role">Senior Product Associate · Dallas, TX</p>
+          <p class="hero-desc">I work at the intersection of business, technology, and design. Working alongside designers and engineers at JPMorganChase inspired me to start bringing my own ideas to life through research, thoughtful design, and hands-on prototyping.</p>
           <div class="hero-cta">
             <a class="btn-primary" href="#work">See my work</a>
             <a class="btn-secondary" href="assets/resume.pdf" download="Martha-Nguyen-Le-Resume.pdf">Resume</a>
           </div>
         </div>
         <div class="hero-photo-wrap">
-          <img class="hero-photo" src="assets/hero.webp" alt="Martha Le headshot">
+          <img class="hero-photo" src="assets/hero.webp" alt="Illustrated portrait of Martha Le">
         </div>
       </div>
     </section>
@@ -64,10 +79,12 @@ function renderHome() {
     <section id="work" class="work-section wrap">
       <div class="section-head">
         <p class="eyebrow">Selected Work</p>
-        <h2>Featured Projects</h2>
-        <p>Case studies from work and coursework: some user-facing, some just for the love of making things.</p>
+        <h2>Selected design &amp; product work</h2>
+        <p>Independent design explorations, collaborative coursework, and professional product experience.</p>
       </div>
       <div class="work-grid">${cards}</div>
+      <div class="section-head creative-head"><h2>Creative explorations</h2><p>Other ways I explore visual storytelling, technology, and making things.</p></div>
+      <div class="work-grid">${creativeCards}</div>
     </section>
 
     <section id="about" class="about-section">
@@ -76,7 +93,7 @@ function renderHome() {
         <div class="about-copy">
           <p class="eyebrow">About Me</p>
           <h2>A little more about me</h2>
-          <p>Hi! I'm a Sr. Product Associate in Dallas. I spend my days working next to engineers and designers, and honestly, some of it rubbed off. Watching them build things made me want to learn the hard skills too, so now I'm learning to make things myself.</p>
+          <p>Hi! I'm a Senior Product Associate in Dallas. I spend my days working with engineers and designers to turn complex requirements into real products. That experience sparked my interest in owning more of the creative process, from understanding what people need to exploring how an experience should work.</p>
           <p>Outside of work, I'm all about traveling. Switzerland and Japan are my favorites so far, and I can't pick a winner. If there's a chance to do something a little scary, like paragliding, I'm probably in. Ask me about it.</p>
           <p>I also like making content. When I travel, I love editing videos, and I'm really into photography and the aesthetics behind it.</p>
         </div>
@@ -435,8 +452,8 @@ const BLOCK_RENDERERS = {
 };
 
 function renderCase(project) {
-  const idx = PROJECTS.findIndex(p => p.id === project.id);
-  const next = PROJECTS[(idx + 1) % PROJECTS.length];
+  const idx = PROJECT_ORDER.indexOf(project.id);
+  const next = PROJECTS.find(p => p.id === PROJECT_ORDER[(idx + 1) % PROJECT_ORDER.length]);
   const hasBlocks = !!(project.blocks && project.blocks.length);
 
   const blocksHtml = hasBlocks
@@ -477,6 +494,7 @@ function renderCase(project) {
       </div>
       ${linksHtml}
       <p class="case-overview">${escapeHtml(project.overview)}</p>
+      ${COVERS[project.id] ? `<div class="case-preview">${projectCover(project)}</div>` : ''}
       ${blocksHtml}
       ${genericSectionsHtml}
       ${learnedHtml}

@@ -4,7 +4,7 @@ const PROJECTS = [
     id: 'jpmc',
     tag: 'Enterprise Tool',
     title: 'JPMC Corporate Challenge: Report Hub',
-    blurb: 'Redesigning how stakeholders track, and share event reports.',
+    blurb: 'Helping event organizers retain access to essential reports during a platform migration.',
     role: 'Product Management',
     timeline: '10 weeks',
     tools: 'Jira, Confluence',
@@ -30,7 +30,7 @@ const PROJECTS = [
     overview: 'ClosetMind is a mobile app that helps people rediscover and wear the clothes they already own. Tagline: your wardrobe, archived. Designed for my Principles of Digital Design course, this was the first project where I owned the full process myself: research, definition, design, and testing.',
     reflection: "This was my first project built entirely from my own research instead of a client brief, which meant I couldn't lean on anyone else's assumptions about the user. It pushed me to trust, and then test, my own instincts.",
     blocks: [
-      { type: 'story', kicker: 'The Problem', body: "Most people wear 20% of their wardrobe 80% of the time. The rest gets forgotten behind the clothes that happen to be at the front. ClosetMind gives people a way to catalog what they own, resurface pieces they've stopped thinking about, and make outfit decisions with confidence, without buying anything new." },
+      { type: 'story', kicker: 'The Problem', body: "People I interviewed described a familiar problem: a full wardrobe, yet difficulty deciding what to wear. Less visible pieces are easy to forget. ClosetMind gives people a way to catalog what they own, resurface pieces they've stopped thinking about, and make outfit decisions with confidence, without buying anything new." },
       { type: 'quote', kicker: 'Research', quote: "The recurring theme wasn't a lack of clothes, it was a lack of visibility into what they already had.", points: [
         'Interviewed 4 friends and target users about how they currently plan outfits.',
         "Every one of them described the same loop: stand in front of the closet, can't decide, default to buying something new.",
