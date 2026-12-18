@@ -64,7 +64,7 @@ function renderHome() {
           <div class="badge"><span class="badge-dot"></span>Open to new opportunities</div>
           <h1>Hi, I'm Martha. I bring a product mindset to <span class="accent">human-centered design.</span></h1>
           <p class="hero-role">Senior Product Associate · Dallas, TX</p>
-          <p class="hero-desc">I work at the intersection of business, technology, and design. Working alongside designers and engineers at JPMorganChase inspired me to start bringing my own ideas to life through research, thoughtful design, and hands-on prototyping.</p>
+          <p class="hero-desc">Surrounded by people who design and code for a living, I caught the bug. Somewhere along the way, I realized I wanted to do more than manage products. I wanted to design and build them, too.</p>
           <div class="hero-cta">
             <a class="btn-primary" href="#work">See my work</a>
             <a class="btn-secondary" href="assets/resume.pdf" download="Martha-Nguyen-Le-Resume.pdf">Resume</a>
