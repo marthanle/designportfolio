@@ -545,3 +545,20 @@ ul { list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Image-led project cards. Keep the case-study galleries unchanged. */
+.project-card { box-shadow: none; }
+.project-card .project-body { gap: 9px; padding: 22px 24px; }
+.project-card .project-cover { height: 310px; }
+.project-card .cover-pair { gap: 16px; padding: 22px 0 0; align-items: flex-start; }
+.project-card .cover-pair img { width: auto; height: 117%; max-height: none; }
+.project-card .cover-pair img + img { margin-top: 25px; }
+.project-card .view-link { margin-top: auto; padding-top: 6px; }
+.project-card .cover-single img { height: auto; width: 94%; }
+.project-card .cover-single { padding: 14px; }
+.project-card .tag-chip { max-width: 100%; }
+@media (max-width: 480px) {
+  .project-card .project-cover { height: clamp(210px, 68vw, 310px); }
+  .project-card .cover-pair { gap: 10px; }
+  .project-card .project-body { padding: 18px; }
+}
