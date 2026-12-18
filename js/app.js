@@ -36,19 +36,9 @@ function projectCard(p) {
     <a class="project-card" href="#/case/${p.id}">
       ${projectCover(p)}
       <div class="project-body">
-        <span class="tag-chip">${escapeHtml(p.tag)}</span>
+        <span class="tag-chip">${escapeHtml(p.role)}</span>
         <h3>${escapeHtml(p.title)}</h3>
         <p class="blurb">${escapeHtml(p.blurb)}</p>
-        <div class="project-meta">
-          <div>
-            <p class="label">Role</p>
-            <p class="value">${escapeHtml(p.role)}</p>
-          </div>
-          <div>
-            <p class="label">Tools</p>
-            <p class="value">${escapeHtml(p.tools)}</p>
-          </div>
-        </div>
         <span class="view-link">View case study <span class="arrow">&rarr;</span></span>
       </div>
     </a>`;
